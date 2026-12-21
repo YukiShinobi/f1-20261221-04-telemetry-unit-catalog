@@ -1,0 +1,10 @@
+{
+  "capture": "SYN-RIG-07",
+  "origin": "synthetic",
+  "first": 7800,
+  "last": 7823,
+  "holdout_lap": 5,
+  "tolerance": {"time": 0.002, "speed": 0.5, "throttle": 0.2, "brake": 0.2},
+  "minimum_span": {"speed": 60, "throttle": 50, "brake": 50},
+  "distance_m": 0.25
+}

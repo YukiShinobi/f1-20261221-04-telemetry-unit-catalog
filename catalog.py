@@ -1,6 +1,7 @@
 """Check two telemetry releases or translate a local recording between them."""
 import argparse
 import csv
+from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from hashlib import sha256
 import io
@@ -97,12 +98,16 @@ def reading(text, entry):
         if not text.isascii() or "_" in text:
             raise ValueError
         value = float(text)
-    except ValueError:
+        exact = Decimal(text.strip())
+    except (ValueError, InvalidOperation):
         return "invalid"
     _, unit, low, high = entry
-    if not math.isfinite(value) or (unit in ("gear", "lap") and not value.is_integer()):
+    if not math.isfinite(value) or (value == 0 and exact != 0):
         return "invalid"
-    return value if low <= value <= high else "outside"
+    # Check the written value before binary64 rounding hides a boundary breach.
+    if unit in ("gear", "lap") and exact != exact.to_integral_value():
+        return "invalid"
+    return value if Decimal(str(low)) <= exact <= Decimal(str(high)) else "outside"
 
 
 def scan(spec, data, target=None, *, replay=False):

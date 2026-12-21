@@ -1,0 +1,44 @@
+name: Logger qualification
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+      - uses: actions/checkout@v4
+        with:
+          repository: YukiShinobi/-Motorsport-telemetry-dashboard
+          ref: fe692a34318ed6bf0866573d3bcd5ba930439a91
+          path: local-data/dashboard
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: YukiShinobi/Live-telemetry-system
+          ref: b12b3c4cdac4212894ef40b85a14eae5e48d1684
+          path: local-data/live
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: YukiShinobi/f1-20261221-10-onboard-frame-index
+          ref: 330275176566e92a5b3e241f67de68ba213881a9
+          path: local-data/onboard
+          persist-credentials: false
+      - run: python3 check_consumers.py local-data/dashboard local-data/live local-data/onboard
+      - name: Exercise the offline report in Chrome
+        run: |
+          for mode in proposed speed-only reviewed; do
+            result=0
+            python3 shadow.py fixtures/plan.json release-a.json fixtures/legacy.csv fixtures/$mode.json fixtures/candidate.csv local-data/$mode || result=$?
+            if [ "$mode" = reviewed ]; then test "$result" = 0; else test "$result" = 1; fi
+          done
+          npm install --ignore-scripts --no-save --package-lock=false playwright@1.62.1
+          CHROME_PATH=/usr/bin/google-chrome node check_browser.cjs
