@@ -1,0 +1,9 @@
+{
+  "lap": ["lap", "lap", 1, 1000],
+  "time": ["clock", "ms", 0, 3600000],
+  "speed": ["v", "m/s", 0, 120],
+  "throttle": ["gas", "fraction", 0, 1],
+  "brake": ["brake", "fraction", 0, 1],
+  "gear": ["gear", "gear", 0, 8],
+  "coolant": ["water", "F", 32, 248]
+}

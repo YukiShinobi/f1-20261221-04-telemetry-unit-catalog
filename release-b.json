@@ -1,0 +1,6 @@
+{
+  "time": ["elapsed_s", "s", 0, 3600],
+  "speed": ["speed_kph", "km/h", 0, 400],
+  "coolant": ["water", "C", 0, 120],
+  "pressure": ["oil", "kPa", 0, 800]
+}

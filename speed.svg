@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="176" viewBox="0 0 850 176" role="img" aria-label="Speed sensor limits from zero in kilometres per hour">
+  <rect width="850" height="176" rx="12" fill="#120d11"/>
+  <g font-family="sans-serif" fill="#fff5eb">
+    <text x="24" y="33" font-size="15" letter-spacing="2">SPEED LIMITS   /   KM/H</text>
+    <text x="24" y="78" font-size="18">A · 120 m/s</text>
+    <text x="24" y="133" font-size="18">B · 400 km/h</text>
+    <path stroke="#812041" stroke-width="24" d="M180 72h540 M180 127h500"/>
+    <path stroke="#ff507d" stroke-width="24" d="M680 72h40"/>
+    <path stroke="#fff5eb" stroke-dasharray="4 4" d="M680 49V151"/>
+    <text x="734" y="78" font-size="18">432</text>
+    <text x="694" y="133" font-size="18">400</text>
+  </g>
+</svg>
